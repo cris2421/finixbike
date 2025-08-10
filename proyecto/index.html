@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FINIX BIKE - Proyecto de Electromovilidad</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="rutaal-logo.png" />
+  <style>
+    /* --- Tu CSS original --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    header {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(135deg, #b22222 0%, #8b0000 100%);
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(178, 34, 34, 0.7);
+      user-select: none;
+      position: relative;
+      /* para posicionar las redes sociales */
+    }
+
+    /* Agregado para logo + título en header */
+    header > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.3rem;
+    }
+
+    header img.logo-header {
+      height: 50px;
+      width: auto;
+      user-select: none;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #ff6700;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #ffd8a8;
+      font-style: italic;
+      margin-top: 0.4rem;
+      user-select: none;
+    }
+
+    .redes {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .redes a {
+      color: #ff6700;
+      font-size: 1.6rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .redes a:hover,
+    .redes a:focus {
+      color: #ffd8a8;
+      outline: none;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      background-color: #1f1f1f;
+      margin: 2rem auto 3rem;
+      border-radius: 12px;
+      padding: 2rem 2rem 3rem;
+      box-shadow: 0 0 30px rgba(255, 103, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      user-select: none;
+    }
+
+    nav {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn,
+    .dropdown-item {
+      background-color: #b22222;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      user-select: none;
+      white-space: nowrap;
+      min-width: 110px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover,
+    .btn:focus,
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+      background-color: #ff6700;
+      outline: none;
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #ff6700;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    #btn-metodologia::after {
+      content: " ▼";
+      font-size: 0.7rem;
+      color: #ff6700;
+      margin-left: 6px;
+      pointer-events: none;
+    }
+
+    #dropdown-menu {
+      position: absolute;
+      top: 120%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background-color: #2a2a2a;
+      border-radius: 10px;
+      padding: 0.5rem 0;
+      min-width: 220px;
+      box-shadow: 0 8px 20px rgba(255, 103, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Mostrar menú metodología al hover en desktop */
+    .dropdown:hover #dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-item {
+      background: transparent;
+      color: #ffa74d;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      border-radius: 30px;
+      margin: 0 0.8rem;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 0.3s ease;
+    }
+
+    #main-content {
+      width: 100%;
+      max-width: 820px;
+      background-color: #141414;
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 0 15px rgba(233, 95, 21, 0.4);
+      color: #ddd;
+      text-align: justify;
+      user-select: text;
+      min-height: 120px;
+      outline: none;
+    }
+
+    #main-content h2 {
+      color: #ff6700;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      user-select: text;
+      text-align: center;
+    }
+
+    #main-content p {
+      line-height: 1.6;
+      font-size: 1.1rem;
+      user-select: text;
+    }
+
+    figure {
+      margin: 1.8rem auto;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 103, 0, 0.6);
+    }
+
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+      color: #ffa74d;
+      font-style: italic;
+    }
+
+    /* Tamaño uniforme para todas las imágenes dentro del contenido principal */
+    #main-content img {
+      max-width: 250px;
+      height: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(255, 103, 0, 0.6);
+    }
+
+    /* Responsive móvil */
+    @media (max-width: 600px) {
+      main {
+        padding: 1.5rem 1rem 2rem;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .btn,
+      .dropdown-item {
+        width: 90%;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        text-align: center;
+      }
+
+      #dropdown-menu {
+        position: static;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: initial !important;
+        box-shadow: none;
+        background-color: transparent;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0;
+        margin-top: 0.5rem;
+        min-width: 100%;
+      }
+
+      .dropdown-item {
+        margin: 0.2rem 0;
+        background-color: #b22222;
+        color: white;
+        border-radius: 25px;
+        box-shadow: 0 4px 12px rgba(178, 34, 34, 0.7);
+      }
+
+      .dropdown-item:hover,
+      .dropdown-item:focus {
+        background-color: #ff6700;
+        box-shadow: 0 0 12px #ff6700;
+      }
+    }
+  </style>
+  <!-- FontAwesome para íconos de redes sociales -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header>
+    <div>
+      <img src="descarga3.png" alt="Logo FINIX BIKE" class="logo-header" />
+      <h1>FINIX BIKE</h1>
+    </div>
+    <p>Proyecto de Electromovilidad</p>
+    <div class="redes" aria-label="Redes sociales">
+      <a href="https://www.facebook.com/share/19nwrMy7eu/?mibextid=wwXIfr" target="_blank" rel="noopener"
+        aria-label="Facebook"><i class="fab fa-facebook-square"></i></a>
+      <a href="https://www.instagram.com/finix.bike?igsh=YjlxbXI1MWtoaG5l&utm_source=qr" target="_blank" rel="noopener"
+        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <nav aria-label="Menú principal">
+      <button class="btn" id="btn-problematica">Problemática</button>
+      <div class="dropdown">
+        <button class="btn" id="btn-metodologia" type="button" aria-haspopup="true" aria-expanded="false"
+          aria-controls="dropdown-menu">
+          Metodología
+        </button>
+        <div id="dropdown-menu" role="menu" aria-labelledby="btn-metodologia" class="dropdown-menu" tabindex="-1">
+          <button class="dropdown-item" id="btn-emp" role="menuitem">1. Empatizar</button>
+          <button class="dropdown-item" id="btn-def" role="menuitem">2. Definir</button>
+          <button class="dropdown-item" id="btn-ide" role="menuitem">3. Idear</button>
+          <button class="dropdown-item" id="btn-pro" role="menuitem">4. Prototipar</button>
+          <button class="dropdown-item" id="btn-eva" role="menuitem">5. Evaluar</button>
+        </div>
+      </div>
+
+
+
+
+      <button class="btn" id="btn-resultados">Resultado</button>
+      <button class="btn" id="btn-equipo">Equipo</button>
+      <!-- Botón que agregué: Redes Sociales (no altera el orden existente excepto por añadirlo al final) -->
+      <button class="btn" id="btn-redes">Redes Sociales</button>
+    </nav>
+
+    <section id="main-content" tabindex="0" aria-live="polite" aria-atomic="true">
+      <!-- El contenido cargado dinámicamente -->
+    </section>
+  </main>
+
+  <script>
+    // Tu código original para cargar contenido dinámico aquí
+    // (No modifiqué nada fuera de las variables de contenido y la adición del botón redes)
+
+    const mainContent = document.getElementById("main-content");
+
+    // --- Problemática (texto que me pediste) ---
+    const contenidoProblem = `
+      <p>Muchos jóvenes, especialmente en Silao, enfrentan problemas de transporte por su alto costo e ineficiencia. La electromovilidad es una opción, pero resulta inaccesible. Se necesita una solución realista y asequible; por eso creamos <strong>Finix Bike</strong>.</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Objetivos</h3>
+      <p><strong>Objetivo general:</strong> Diseñar, construir y validar antes del <strong>11 de agosto del 2025</strong> un prototipo funcional de <strong>bicicleta eléctrica</strong>, accesible, eficiente y sin uso de combustibles contaminantes, orientada a estudiantes.</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Objetivo SMART</h3>
+      <ul style="list-style-type: disc; margin-left: 2rem; margin-bottom: 1rem;">
+        <li><strong>S (Específico):</strong> Diseñar, construir y validar.</li>
+        <li><strong>M (Medible):</strong> El proyecto se considera exitoso si aprueba el <strong>100% de las pruebas básicas de uso</strong>.</li>
+        <li><strong>A (Alcanzable):</strong> Recursos disponibles dentro del equipo.</li>
+        <li><strong>R (Relevante):</strong> Responde a una necesidad real de movilidad estudiantil.</li>
+        <li><strong>T (Temporal):</strong> Fecha límite: <strong>11 de agosto del 2025</strong>.</li>
+      </ul>
+    `;
+
+    // --- Metodología: Etapa 1 - Empatizar (lo que me dictaste) ---
+    const contenidoEmpatizar = `
+      <h3 style="text-align:center; color:#ff6700;">Usuario</h3>
+      <p><strong>Quién es:</strong> Joven estudiante sin vehículo que busca transporte accesible y rápido.</p>
+      <p><strong>Rol:</strong> Usuario final que usa el producto y puede influir en la compra aunque no siempre pague directamente.</p>
+      <p><strong>Que busca resolver:</strong> Reducir su dependencia del transporte público, ganar independencia, ahorrar tiempo y moverse de forma más eficiente y flexible en la ciudad.</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Cliente</h3>
+      <p><strong>Quién es:</strong> Padres que buscan una opción práctica para sus hijos y jóvenes que desean movilidad rápida, independencia y buen diseño.</p>
+      <p><strong>Rol:</strong> Usuarios finales e influenciadores de la decisión de compra.</p>
+      <p><strong>Que busca resolver:</strong> Movilidad rápida, autonomía, independencia, ahorro de tiempo y económico, transporte moderno, diseño estético y seguridad.</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Mercado</h3>
+      <p><strong>Competencia directa:</strong> Motocicletas, transporte público, scooters eléctricos.</p>
+      <p><strong>Tendencias y demandas:</strong> Transporte económico y ecológico, preferencia por vehículos individuales, vías conectadas, uso creciente de ciclovías.</p>
+      <p><strong>Lo que buscan los consumidores:</strong> Reducir tiempo y costo, seguridad, precio accesible y comodidad.</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Normatividad</h3>
+      <p>Uso de bicicletas eléctricas que no superen los <strong>25 km/h</strong>, pueden circular en ciclovías y no requieren licencia. La Ley General del Equilibrio Ecológico y la Protección al Ambiente fomenta el uso de tecnologías limpias como alternativa al transporte contaminante. Normas aplicadas (ejemplos): <strong>NOM-M001-CD2012</strong> (seguridad eléctrica de sistemas de motores y baterías), <strong>NOM-086-SEMARNAT</strong> (regulación de emisores de contaminantes aplicable a baterías usadas y reciclaje), <strong>NOM-068-SCFI</strong> (etiquetado y seguridad de productos eléctricos), <strong>ISO-4210</strong> (estructura y frenos), <strong>ISO-13849</strong> y <strong>ISO-6204</strong> (seguridad funcional en sistemas con componentes eléctricos).</p>
+
+      <h3 style="text-align:center; color:#ff6700;">Requerimientos técnicos</h3>
+      <ul style="list-style-type: disc; margin-left: 2rem; margin-bottom: 1rem;">
+        <li>Motor eléctrico con batería de litio de 36 a 48 V.</li>
+        <li>Velocidad: 20 a 45 km/h (según configuración), con límite de 25 km/h para uso en ciclovías donde aplique.</li>
+        <li>Autonomía esperada: entre 35 y 45 km por carga.</li>
+        <li>Estructura de acero que soporte hasta 120 kg.</li>
+        <li>Asistencia al pedaleo, diseño urbano y fácil mantenimiento.</li>
+        <li>Luces LED para uso nocturno, asiento tipo banana y salpicaderas de protección.</li>
+        <li>Integración de sensores GPS de localización y sensores de proximidad opcionales.</li>
+        <li>Fabricación mediante ensamblaje modular, soldadura además de usar software CAD/CAE.</li>
+      </ul>
+    `;
+
+    // --- Definir (fase 2) ---
+    const contenidoDefinir = `
+      <p> Bicicleta eléctrica con propulsión eléctrica, eficiencia y bajo consumo, diseño ergonómico y accesible para movilidad estudiantil. Cumplimiento de estándares técnicos del concurso, con aprobación total de pruebas técnicas. Diseño, fabricación y validación previstos antes del <strong>11 de agosto del 2025</strong>.</p>
+    `;
+
+    // --- Idear (fase 3) + Imágenes de bocetos, CAD, diagramas y ergonomía (4 imágenes) ---
+    const contenidoIdear = `
+      <h3 style="text-align:center; color:#ff6700;">Bocetos</h3>
+      <figure>
+        <img src="imagenesboceto1.png" alt="Boceto 1">
+        <figcaption>Boceto 1</figcaption>
+      </figure>
+      <figure>
+        <img src="imagenesboceto2.png" alt="Boceto 2">
+        <figcaption>Boceto 2</figcaption>
+      </figure>
+      <figure>
+        <img src="imagenesboceto3.png" alt="Boceto 3">
+        <figcaption>Boceto 3</figcaption>
+      </figure>
+      <figure>
+        <img src="imagenesboceto4.png" alt="Boceto 4 - Diseño elegido">
+        <figcaption><strong>Diseño elegido - Boceto 4</strong></figcaption>
+      </figure>
+
+      <h3 style="text-align:center; color:#ff6700;">Modelo CAD</h3>
+      <figure>
+        <img src="imagenesmodelo_cad.png" alt="Modelo CAD en SOLIDWORKS">
+        <figcaption>Modelo CAD en SOLIDWORKS</figcaption>
+      </figure>
+
+      <h3 style="text-align:center; color:#ff6700;">Diagrama eléctrico</h3>
+      <figure>
+        <img src="imagenesdiagrama_electrico.jpg.png" alt="Diagrama eléctrico">
+        <figcaption>Diagrama eléctrico</figcaption>
+      </figure>
+
+      <h3 style="text-align:center; color:#ff6700;">Diagrama de cuerpo libre</h3>
+      <figure>
+        <img src="imagenesdiagrama_cuerpo_libre.jpg.jpeg" alt="Diagrama de cuerpo libre">
+        <figcaption>Diagrama de cuerpo libre</figcaption>
+      </figure>
+
+      <h3 style="text-align:center; color:#ff6700;">Simulación / Análisis</h3>
+      <figure>
+        <img src="imagenesfactor_seguridad.jpeg" alt="Simulación (factor de seguridad)">
+        <figcaption>Simulación (factor de seguridad)</figcaption>
+      </figure>
+
+      <h3 style="text-align:center; color:#ff6700;">Ergonomía</h3>
+      <p style="text-align:center;"> </p>
+      <figure><img src="imagenesergonomia3.png" alt="Ergonomía 1"><figcaption>Resultado de ergonautas de nuestra piloto</figcaption></figure>
+      <figure><img src="imagenesergonomia1.png" alt="Ergonomía 2"><figcaption>Promedio de pecentiles</figcaption></figure>
+      <figure><img src="imagenesergonomia2.png" alt="Ergonomía 3"><figcaption>Representación de las medidas utilizadas</figcaption></figure>
+      <figure><img src="tabla.png" alt="Ergonomía 4"><figcaption>Resultados de puntuación de la evaluación de todo el equipo (Ergonautas- RULA)</figcaption></figure>
+    `;
+
+    // --- Prototipar (fase 4) - 3 imágenes ---
+    const contenidoPrototipar = `
+      <h3 style="text-align:center; color:#ff6700;">Proceso de fabricación y Prototipado</h3>
+      <p>Fabricación mediante ensamblaje modular: soldadura en estructura, mecanizado de piezas metálicas, impresión 3D para carcasas y ensambles rápidos para mantenimiento.</p>
+      <figure><img src="imagenesbici_sin_pintar.png" alt="Prototipo 1"><figcaption>Cuadro sin pintar</figcaption></figure>
+      <figure><img src="imagenesbici_pintada.png" alt="Bicicleta pintada"><figcaption>Bicicleta pintada</figcaption></figure>
+      <figure><img src="imagenesprueba_motor.png" alt="Pruebas de motor"><figcaption>Pruebas de motor</figcaption></figure>
+    `;
+
+    // --- Evaluar (fase 5) - 1 imagen ---
+    const contenidoEvaluar = `
+      <h3 style="text-align:center; color:#ff6700;">Pruebas de validación</h3>
+      <p>Se realizaron pruebas de resistencia estructural, autonomía de batería, rendimiento eléctrico, confort ergonómico y seguridad vial. Resultados: el prototipo cumple los objetivos y supera expectativas en economía y rendimiento.</p>
+      <figure><img src="prueba.jpeg" alt="Evaluación"><figcaption>Prueba de campo y resultados</figcaption></figure>
+    `;
+
+    // --- Resultado (botón Resultado) - 2 imágenes ---
+    const contenidoResultado = `
+      <h3 style="text-align:center; color:#ff6700;">Resultado final</h3>
+      <p>Prototipo final de bicicleta eléctrica funcional, seguro, económico y ecológico, orientado a estudiantes y que cumple con las normativas y objetivos planteados.</p>
+      <figure><img src="imagenesresultado1.jpg.jpeg" alt="Eficiencia y calidad reflejada en cada prueba"><figcaption>Eficiencia y calidad reflejada en cada prueba</figcaption></figure>
+      <figure><img src="imagenesresultado2.jpg.jpeg" alt="Rendimiento confiable para jóvenes en movimiento"><figcaption>Rendimiento confiable para jóvenes en movimiento</figcaption></figure>
+    `;
+
+    // --- Equipo: imagen arriba + lista de integrantes (como pediste) ---
+    const contenidoEquipo = `
+      <h3 style="text-align:center; color:#ff6700;">Integrantes
+    </h3>
+      
+    <img src="equipo.jpeg" alt="Foto del equipo" style="display:block; margin:auto; max-width:350px; border-radius:12px; box-shadow:0 0 10px rgba(255,103,0,0.6);">
+      <ul style="list-style-type: disc; margin-left: 2rem; margin-bottom: 1rem;">
+
+        <li>Álvarez Dariann</li>
+        <li>Gómez Cristina</li>
+        <li>Hernández Clara</li>
+        <li>León Oliver</li>
+        <li>Maldonado Oliver</li>
+        <li>Nieves Erick</li>
+        <li>Peñuelas Daniela</li>
+        <li>Rodríguez Nancy</li>
+        <li>Rodríguez Bryan</li>
+        <li>Velázquez Jaret</li>
+      </ul>
+    `;
+
+    // --- Redes Sociales (botón agregado) ---
+    const contenidoRedes = `
+      <h3 style="text-align:center; color:#ff6700;">Síguenos en nuestras redes</h3>
+      <p style="text-align:center;">
+        <a href="https://www.facebook.com/share/19nwrMy7eu/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color:#ff6700;"><i class="fab fa-facebook-square"></i> Facebook</a>
+      </p>
+      <p style="text-align:center;">
+        <a href="https://www.instagram.com/finix.bike?igsh=YjlxbXI1MWtoaG5l&utm_source=qr" target="_blank" rel="noopener" style="color:#ff6700;"><i class="fab fa-instagram"></i> Instagram</a>
+      </p>
+    `;
+
+    // Objeto contenidos (manteniendo las claves originales)
+    const contenidos = {
+      problematica: contenidoProblem,
+      empatizar: contenidoEmpatizar,
+      definir: contenidoDefinir,
+      idear: contenidoIdear,
+      prototipar: contenidoPrototipar,
+      evaluar: contenidoEvaluar,
+      resultado: contenidoResultado,
+      equipo: contenidoEquipo,
+      redes: contenidoRedes
+    };
+
+    // Mantengo la función para leer ?seccion= en URL
+    function obtenerParametroSeccion() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('seccion');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const seccion = obtenerParametroSeccion();
+
+      if (seccion && contenidos[seccion]) {
+        // Capitaliza primera letra para título
+        const titulo = seccion.charAt(0).toUpperCase() + seccion.slice(1);
+        mainContent.innerHTML = `<h2>${titulo}</h2>` + contenidos[seccion];
+      } else {
+        mainContent.innerHTML = `
+          <h2>Bienvenido a FINIX BIKE</h2>
+          <p>Explora nuestro proyecto de electromovilidad usando el menú para conocer más.</p>
+        `;
+      }
+    });
+
+    // Control para accesibilidad del dropdown en móvil (mantengo tu lógica)
+    const btnMetodologia = document.getElementById('btn-metodologia');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+
+    btnMetodologia.addEventListener('click', () => {
+      const expanded = btnMetodologia.getAttribute('aria-expanded') === 'true';
+      btnMetodologia.setAttribute('aria-expanded', !expanded);
+      if (!expanded) {
+        dropdownMenu.style.visibility = 'visible';
+        dropdownMenu.style.opacity = '1';
+        dropdownMenu.style.transform = 'translateX(-50%) translateY(0)';
+      } else {
+        dropdownMenu.style.visibility = 'hidden';
+        dropdownMenu.style.opacity = '0';
+        dropdownMenu.style.transform = 'translateX(-50%) translateY(-10px)';
+      }
+    });
+
+    // Botones menú para cambiar sección sin recargar página (mantengo tus ids y comportamiento)
+    document.getElementById('btn-problematica').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=problematica');
+      cargarContenido('problematica');
+    });
+
+    document.getElementById('btn-emp').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=empatizar');
+      cargarContenido('empatizar');
+    });
+
+    document.getElementById('btn-def').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=definir');
+      cargarContenido('definir');
+    });
+
+    document.getElementById('btn-ide').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=idear');
+      cargarContenido('idear');
+    });
+
+    document.getElementById('btn-pro').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=prototipar');
+      cargarContenido('prototipar');
+    });
+
+    document.getElementById('btn-eva').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=evaluar');
+      cargarContenido('evaluar');
+    });
+
+    document.getElementById('btn-resultados').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=resultado');
+      cargarContenido('resultado');
+    });
+
+    document.getElementById('btn-equipo').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=equipo');
+      cargarContenido('equipo');
+    });
+
+    // Botón redes sociales que añadí
+    document.getElementById('btn-redes').addEventListener('click', () => {
+      history.pushState(null, '', '?seccion=redes');
+      cargarContenido('redes');
+    });
+
+    function cargarContenido(seccion) {
+      if (contenidos[seccion]) {
+        const titulo = seccion.charAt(0).toUpperCase() + seccion.slice(1);
+        mainContent.innerHTML = `<h2>${titulo}</h2>` + contenidos[seccion];
+        mainContent.focus();
+      }
+    }
+
+    // Para manejar botón atrás del navegador y cargar contenido correcto (mantengo tu lógica)
+    window.addEventListener('popstate', () => {
+      const seccion = obtenerParametroSeccion();
+      if (seccion && contenidos[seccion]) {
+        cargarContenido(seccion);
+      } else {
+        mainContent.innerHTML = `
+          <h2>Bienvenido a FINIX BIKE</h2>
+          <p>Explora nuestro proyecto de electromovilidad usando el menú para conocer más.</p>
+        `;
+      }
+    });
+  </script>
+</body>
+
+</html>
